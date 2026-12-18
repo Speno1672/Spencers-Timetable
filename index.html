@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en" data-me="spencer">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Spencer's college timetable: lessons, frees, rooms, and friends' timetables at a glance.">
+<meta name="theme-color" content="#0f2a57">
+
+<!-- App install settings (Android + iPhone) -->
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Timetable">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<title>Spencer's Timetable</title>
+<style>
+/* ==========================================================
+   COLLEGE TIMETABLE (Holly, Mia, Nicole and Spencer)
+   One design for all three apps. Each person has their own colours below;
+   the <html data-me="..."> tag picks whose app this is.
+   ========================================================= */
+
+/* ---------- Colours for each person ---------- */
+/* Holly: burgundy, dark green, light pink */
+:root[data-me="holly"], [data-theme="holly"] {
+  --lesson: #76213d; --lesson-deep: #5a1831;
+  --accent: #173f32; --now: #1d6046;
+  --soft: #f4cbd7; --soft-light: #fdf1f4; --border: #edc5d1;
+  --ink: #291b21; --muted: #6f5c64; --legend-ink: #5e4b53; --focus: #d58ca2;
+  --grad-header: linear-gradient(118deg, #12382d 0%, #1b4a39 58%, #76213d 145%);
+  --grad-accent: linear-gradient(135deg, #173f32, #245a45);
+  --grad-lesson: linear-gradient(135deg, #842746, #5a1831);
+  --grad-id: linear-gradient(120deg, #173f32 0%, #173f32 45%, #842746 100%);
+  --grad-alt: linear-gradient(135deg, #a8395b, #7a2443);
+  --grad-alt2: linear-gradient(135deg, #245a45, #173f32);
+  --grad-free: linear-gradient(135deg, #f8dce4, #f2c5d2);
+  --free-border: #285b45; --free-ink: #173f32; --wfree: #f5d4de;
+  --grad-status-free: linear-gradient(135deg, #173f32, #245a45);
+  --grad-status-placement: linear-gradient(135deg, #173f32, #76213d);
+  --grad-soon: linear-gradient(135deg, #4e172c, #76213d);
+  --stripes: repeating-linear-gradient(135deg, #fff 0 12px, #f8dce4 12px 24px);
+  --halo-lesson: #6e1f3b; --halo-alt: #8f2e4f; --halo-alt2: #1f4d3c; --halo-free: #f5d0db;
+  --grid-line: rgba(231, 190, 202, .68); --deco: rgba(246, 211, 221, .16); --clock: #f7dce4;
+  --bg: #f8e9ed; --glow-1: rgba(244, 203, 215, .72); --glow-2: rgba(23, 63, 50, .08);
+  --bg-grad: linear-gradient(145deg, #fff8fa 0%, #f8e9ed 52%, #fdf4f5 100%);
+}
+/* Mia: baby pink and burgundy */
+:root[data-me="mia"], [data-theme="mia"] {
+  --lesson: #7a1f3d; --lesson-deep: #5a1831;
+  --accent: #4a1628; --now: #8f2d50;
+  --soft: #f8c8d6; --soft-light: #fde4ec; --border: #f0c3d0;
+  --ink: #2e1a22; --muted: #6f5662; --legend-ink: #5e4652; --focus: #d27b97;
+  --grad-header: linear-gradient(118deg, #3d1222 0%, #5e1a33 55%, #c9758f 150%);
+  --grad-accent: linear-gradient(135deg, #4a1628, #6b1d38);
+  --grad-lesson: linear-gradient(135deg, #8a2a4a, #5a1831);
+  --grad-id: var(--grad-lesson);
+  --grad-alt: linear-gradient(135deg, #b5476a, #8f2d50);
+  --grad-alt2: linear-gradient(135deg, #c2577a, #9b3459);
+  --grad-free: linear-gradient(135deg, #fde8ef, #f8cbd8);
+  --free-border: #7a1f3d; --free-ink: #4a1628; --wfree: #fbd9e3;
+  --grad-status-free: linear-gradient(135deg, #a33d60, #7f2747);
+  --grad-status-placement: linear-gradient(135deg, #4a1628, #7a1f3d);
+  --grad-soon: linear-gradient(135deg, #3d1222, #7a1f3d);
+  --stripes: repeating-linear-gradient(135deg, #fff 0 12px, #fde4ec 12px 24px);
+  --halo-lesson: #702240; --halo-alt: #a23c5d; --halo-alt2: #ad4567; --halo-free: #fbdce5;
+  --grid-line: rgba(236, 190, 204, .7); --deco: rgba(248, 200, 214, .17); --clock: #fbe3ea;
+  --bg: #fbeef2; --glow-1: rgba(248, 200, 214, .75); --glow-2: rgba(122, 31, 61, .07);
+  --bg-grad: linear-gradient(145deg, #fff8fa 0%, #fbeef2 52%, #fdf4f6 100%);
+}
+/* Nicole: midnight blue and white */
+:root[data-me="nicole"], [data-theme="nicole"] {
+  --lesson: #1c2660; --lesson-deep: #121a45;
+  --accent: #121a45; --now: #3f66d1;
+  --soft: #dbe3f6; --soft-light: #eef2fb; --border: #d5ddf0;
+  --ink: #141a33; --muted: #5a6280; --legend-ink: #48506c; --focus: #7f9be0;
+  --grad-header: linear-gradient(118deg, #0b1033 0%, #141b4d 55%, #3a59a8 150%);
+  --grad-accent: linear-gradient(135deg, #121a45, #26337a);
+  --grad-lesson: linear-gradient(135deg, #26337a, #141b4d);
+  --grad-id: var(--grad-lesson);
+  --grad-alt: linear-gradient(135deg, #4767b8, #2f4a8f);
+  --grad-alt2: linear-gradient(135deg, #6c63b5, #4b4590);
+  --grad-free: linear-gradient(135deg, #ffffff, #edf1fb);
+  --free-border: #1c2660; --free-ink: #121a45; --wfree: #eef2fb;
+  --grad-status-free: linear-gradient(135deg, #2f4a8f, #1c2f66);
+  --grad-status-placement: linear-gradient(135deg, #121a45, #2f4a8f);
+  --grad-soon: linear-gradient(135deg, #0b1033, #26337a);
+  --stripes: repeating-linear-gradient(135deg, #fff 0 12px, #e6ecf9 12px 24px);
+  --halo-lesson: #1a245c; --halo-alt: #3b58a3; --halo-alt2: #5b54a3; --halo-free: #f6f8fd;
+  --grid-line: rgba(196, 208, 236, .75); --deco: rgba(219, 227, 246, .18); --clock: #e3e9f8;
+  --bg: #f3f5fb; --glow-1: rgba(203, 216, 245, .7); --glow-2: rgba(28, 38, 96, .07);
+  --bg-grad: linear-gradient(145deg, #fbfcff 0%, #f3f5fb 52%, #f7f9fe 100%);
+}
+
+/* Spencer: sunset yellow and blue */
+:root[data-me="spencer"], [data-theme="spencer"] {
+  --lesson: #1f4e9c; --lesson-deep: #12305f;
+  --accent: #12305f; --now: #b35500;
+  --soft: #fde3a7; --soft-light: #fff6df; --border: #eadfc6;
+  --ink: #1b2233; --muted: #5c6475; --legend-ink: #4a5263; --focus: #f0a63a;
+  --grad-header: linear-gradient(118deg, #0f2a57 0%, #1f4e9c 55%, #f29e2e 140%);
+  --grad-accent: linear-gradient(135deg, #12305f, #1f4e9c);
+  --grad-lesson: linear-gradient(135deg, #2a5fb8, #1a3f80);
+  --grad-alt: linear-gradient(135deg, #b8590a, #8f4204);
+  --grad-alt2: linear-gradient(135deg, #2f7a8c, #1d5563);
+  --grad-id: linear-gradient(120deg, #1f4e9c 0%, #1f4e9c 45%, #b35a0b 100%);
+  --grad-free: linear-gradient(135deg, #fff8e6, #ffe9b3);
+  --free-border: #1f4e9c; --free-ink: #12305f; --wfree: #fff0c7;
+  --grad-status-free: linear-gradient(135deg, #b35a0b, #8a3f03);
+  --grad-status-placement: linear-gradient(135deg, #12305f, #8a3f03);
+  --grad-soon: linear-gradient(135deg, #0f2a57, #1f4e9c);
+  --stripes: repeating-linear-gradient(135deg, #fff 0 12px, #ffefc2 12px 24px);
+  --halo-lesson: #234f9a; --halo-alt: #a14c08; --halo-alt2: #275f6c; --halo-free: #fff1cf;
+  --grid-line: rgba(226, 205, 160, .6); --deco: rgba(253, 227, 167, .2); --clock: #fde9bf;
+  --bg: #fbf6ec; --glow-1: rgba(253, 214, 140, .55); --glow-2: rgba(31, 78, 156, .08);
+  --bg-grad: linear-gradient(145deg, #fffdf7 0%, #fbf6ec 52%, #fdf9f0 100%);
+}
+
+/* ---------- Settings shared by everyone ---------- */
+:root {
+  --card: rgba(255, 255, 255, .9);
+  --ctime: 40px;   /* width of the times column on the Friends grid */
+  --shadow-sm: 0 4px 12px rgba(40, 24, 48, .055);
+  --shadow-md: 0 12px 28px rgba(40, 24, 48, .085);
+  --radius-lg: 22px;
+  --radius-md: 15px;
+  --radius-sm: 10px;
+  --font-body: ui-rounded, "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --hour: 84px;    /* 1 hour on the Day timeline */
+  --whour: 44px;   /* 1 hour on the Week grid */
+  --chour: 56px;   /* 1 hour on the Friends side-by-side grid */
+  --hours: 7;      /* hours shown (set by the script) */
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 8%, var(--glow-1), transparent 34%),
+    radial-gradient(ellipse at 92% 28%, var(--glow-2), transparent 28%),
+    var(--bg-grad);
+  -webkit-text-size-adjust: 100%;
+}
+button { font: inherit; cursor: pointer; }
+button:focus-visible, summary:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+[hidden] { display: none !important; }
+
+main { max-width: 680px; margin: 0 auto; padding: 22px 18px max(48px, env(safe-area-inset-bottom)); }
+
+/* ---------- Header ---------- */
+header {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: max(30px, env(safe-area-inset-top)) 20px 27px;
+  color: #fff;
+  background: var(--grad-header);
+  box-shadow: 0 12px 32px rgba(30, 16, 32, .18);
+}
+.header-inner { max-width: 680px; margin: 0 auto; }
+.eyebrow {
+  margin: 0 0 8px;
+  font: 700 10px/1.2 system-ui, sans-serif;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 6vw, 42px);
+  letter-spacing: -.035em;
+}
+#clock { margin: 6px 0 0; font-size: 14px; letter-spacing: .025em; color: var(--clock); }
+#clock.test { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--soft); color: var(--accent); font-weight: 700; }
+.deco { position: absolute; z-index: -1; line-height: 1; color: var(--deco); pointer-events: none; }
+.deco.d1 { right: 5%; top: -44px; font-size: 140px; transform: rotate(18deg); }
+.deco.d2 { right: 27%; bottom: -82px; font-size: 190px; transform: rotate(-18deg); }
+.deco.d3 { display: none; }
+.deco::before { content: "✿"; }
+[data-me="nicole"] .deco::before { content: "✦"; }
+[data-me="nicole"] .deco.d1 { top: -18px; font-size: 120px; transform: rotate(12deg); right: 7%; }
+[data-me="nicole"] .deco.d2 { bottom: -46px; font-size: 130px; transform: rotate(-10deg); right: 30%; }
+[data-me="nicole"] .deco.d3 { display: block; right: 22%; top: 18px; font-size: 34px; color: rgba(219, 227, 246, .3); }
+[data-me="spencer"] .deco::before { content: "✹"; }
+[data-me="spencer"] .deco.d1 { top: -30px; font-size: 130px; transform: rotate(10deg); }
+
+/* ---------- Messages (data problems, crash screen) ---------- */
+.notice {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--lesson-deep);
+  font-size: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.notice strong { display: block; margin-bottom: 4px; }
+.notice ul { margin: 6px 0 0; padding-left: 18px; }
+.crash {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 28px 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+.crash h2 { margin: 0 0 8px; font-family: var(--font-display); color: var(--lesson); }
+.crash p { margin: 0 0 18px; color: var(--muted); }
+.crash button {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+.crash small { display: block; margin-top: 16px; font-size: 11px; color: var(--muted); word-break: break-word; }
+
+/* ---------- "Right now" card ---------- */
+.status {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 18px;
+  padding: 22px 22px 20px;
+  border-radius: var(--radius-lg);
+  color: #fff;
+  background: var(--grad-status-free);
+  box-shadow: 0 12px 28px rgba(30, 16, 32, .17);
+}
+.status > * { position: relative; }                 /* text sits above the sparkle */
+.status.lesson { background: var(--grad-lesson); }
+.status.lesson.alt { background: var(--grad-alt); }
+.status.lesson.alt2 { background: var(--grad-alt2); }
+.status.placement { background: var(--grad-status-placement); }
+.status.soon { background: var(--grad-soon); }
+.status.off { color: var(--ink); background: var(--card); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.status .sparkle { position: absolute; right: 20px; top: 8px; font-size: 48px; line-height: 1.2; color: rgba(255, 255, 255, .2); }
+.status .sparkle::before { content: "✧"; }
+[data-me="nicole"] .status .sparkle::before { content: "✦"; }
+.status.off .sparkle { color: var(--soft); }
+.s-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.status.off .s-label { color: var(--lesson); }
+.s-main {
+  margin: 8px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(27px, 5vw, 35px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.s-sub { font-size: 15px; opacity: .94; }
+.bar { height: 9px; margin: 14px 0 6px; overflow: hidden; border-radius: 99px; background: rgba(255, 255, 255, .24); }
+.bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--soft), #fff); }
+.s-left { font-size: 14px; font-weight: 600; }
+.s-next { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .3); font-size: 15px; }
+.status.off .s-next { border-top-color: var(--soft); }
+
+/* ---------- Day / Week / Friends switch ---------- */
+.switch {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .84);
+  box-shadow: var(--shadow-sm);
+}
+.switch button {
+  flex: 1;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--accent);
+  font-weight: 700;
+  transition: background .2s;
+}
+.switch button[aria-pressed="true"] { background: var(--grad-accent); color: #fff; box-shadow: 0 4px 10px rgba(30, 16, 32, .2); }
+
+/* ---------- Day tabs ---------- */
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+.tabs button {
+  min-height: 54px;
+  padding: 4px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s, box-shadow .18s;
+}
+.tabs small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+.tabs small.long { font-size: 9.5px; letter-spacing: -.01em; }
+.tabs button.is-today { border-color: var(--now); }
+.tabs button.is-today small { color: var(--now); font-weight: 800; }
+.tabs button[aria-pressed="true"] { background: var(--grad-lesson); border-color: var(--lesson); color: #fff; box-shadow: 0 6px 15px rgba(30, 16, 32, .2); }
+.tabs button[aria-pressed="true"] small { color: var(--soft); }
+@media (hover: hover) {                              /* lift on mouse hover only, not after a tap */
+  .tabs button:hover { transform: translateY(-2px); }
+}
+
+.day-summary { margin: 0 2px 12px; font-size: 14px; color: var(--muted); }
+.day-summary strong { display: block; margin-bottom: 2px; font-size: 16px; color: var(--ink); }
+
+/* ---------- Shared card look ---------- */
+.timeline, .week, .compare {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- Day timeline ---------- */
+.timeline { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; padding: 20px 14px 20px 8px; }
+.hours, .blocks { position: relative; height: calc(var(--hour) * var(--hours)); }
+.hours span { position: absolute; right: 0; transform: translateY(-50%); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.now-time { z-index: 4; padding: 1px 5px; border-radius: 6px; background: var(--now); color: #fff !important; font-weight: 700; }
+.blocks { background: repeating-linear-gradient(to bottom, var(--grid-line) 0 1px, transparent 1px var(--hour)); }
+
+.block {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  overflow: hidden;
+  padding: 9px 13px;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 12px rgba(30, 16, 32, .08);
+}
+.block.lesson { background: var(--grad-lesson); color: #fff; }
+.block.lesson.alt { background: var(--grad-alt); }
+.block.lesson.alt2 { background: var(--grad-alt2); }
+.block.free { background: var(--grad-free); color: var(--free-ink); border: 1.5px dashed var(--free-border); }
+.block.placement { background: var(--stripes); color: var(--free-ink); border: 2px solid var(--lesson); }
+.block.now { z-index: 2; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--now), 0 8px 18px rgba(30, 16, 32, .16); }
+.b-time { font-size: 13px; font-weight: 600; }
+.b-room { font-family: var(--font-display); font-size: 22px; font-weight: 800; line-height: 1.1; }
+.b-teacher { font-size: 14px; }
+.b-free { font-size: 17px; font-weight: 800; }
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--lesson-deep);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+}
+.block.free .badge, .block.placement .badge { background: var(--accent); color: #fff; }
+.now-line {                                         /* small tab joining the time label to the line */
+  position: absolute;
+  left: -8px;
+  z-index: 3;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--now);
+  box-shadow: 0 0 0 1.5px #fff;
+  pointer-events: none;
+}
+/* Line across the current box at the real time (sits behind the writing) */
+.block > div, .wb .t { position: relative; z-index: 1; }
+.now-across { position: absolute; left: 0; right: 0; z-index: 0; height: 3px; pointer-events: none; }
+.wb .now-across { height: 2px; }
+.lesson .now-across { background: rgba(255, 255, 255, .6); }
+.free .now-across, .placement .now-across { background: var(--now); }
+/* Solid outline on the writing in the current box, so the line passes behind the words */
+.block.now > div, .wb.now .t {
+  text-shadow: -2px 0 0 var(--h), 2px 0 0 var(--h), 0 -2px 0 var(--h), 0 2px 0 var(--h),
+               -2px -2px 0 var(--h), 2px 2px 0 var(--h), -2px 2px 0 var(--h), 2px -2px 0 var(--h), 0 0 5px var(--h);
+}
+.block.now.lesson, .wb.now.lesson { --h: var(--halo-lesson); }
+.block.now.lesson.alt, .wb.now.lesson.alt { --h: var(--halo-alt); }
+.block.now.lesson.alt2, .wb.now.lesson.alt2 { --h: var(--halo-alt2); }
+.block.now.free, .block.now.placement, .wb.now.free, .wb.now.placement { --h: var(--halo-free); }
+
+/* ---------- Week grid ---------- */
+.week { display: grid; grid-template-columns: 34px repeat(5, minmax(0, 1fr)); gap: 6px; padding: 14px 10px; }
+.wtimes, .ctimes { position: relative; height: calc(var(--whour) * var(--hours)); margin-top: 36px; }
+.wtimes span, .ctimes span { position: absolute; right: 0; transform: translateY(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wcol { display: flex; flex-direction: column; gap: 6px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: inherit; }
+.whead { display: flex; align-items: center; justify-content: center; height: 30px; border-radius: 9px; font-size: 14px; font-weight: 800; }
+.wcol.is-today .whead { background: var(--accent); color: #fff; }
+.wblocks { position: relative; height: calc(var(--whour) * var(--hours)); }
+.wb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+.wb.lesson { background: var(--grad-lesson); color: #fff; }
+.wb.lesson.alt { background: var(--grad-alt); }
+.wb.lesson.alt2 { background: var(--grad-alt2); }
+.wb.lesson strong { font-size: 13px; }
+.wb.free { background: var(--wfree); color: var(--free-ink); border: 1.5px dashed var(--free-border); font-weight: 700; }
+.wb.placement { background: var(--stripes); color: var(--free-ink); border: 1.5px solid var(--lesson); font-weight: 800; font-size: 10px; }
+.wb.now { z-index: 2; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--now); }
+.week-note { margin: 10px 2px 0; font-size: 13px; color: var(--muted); }
+
+.totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.totals div {
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.totals strong { display: block; font-family: var(--font-display); font-size: 20px; color: var(--lesson); }
+
+/* ---------- Friends ---------- */
+.section-title { margin: 22px 2px 10px; font-family: var(--font-display); font-size: 21px; color: var(--ink); }
+.section-title:first-child { margin-top: 4px; }
+.friends-now { display: grid; gap: 10px; }
+.fcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--grad-id, var(--grad-lesson));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+}
+.fcard.busy .avatar { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--now); }
+.f-text { min-width: 0; }
+.f-name { font-size: 16px; font-weight: 800; }
+.f-label { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; background: var(--soft-light); color: var(--lesson); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; vertical-align: 2px; }
+.f-line { margin-top: 2px; font-size: 14px; color: var(--muted); }
+
+.compare { display: grid; gap: 6px; padding: 14px 10px; }
+.ctimes { height: calc(var(--chour) * var(--hours)); }
+.ccol { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chead { display: flex; align-items: center; justify-content: center; height: 30px; overflow: hidden; border-radius: 9px; background: var(--grad-id, var(--grad-lesson)); color: #fff; font-size: 14px; font-weight: 800; white-space: nowrap; }
+.cblocks { position: relative; height: calc(var(--chour) * var(--hours)); }
+.wb.cb { font-size: 11px; }
+.wb.cb.lesson strong { font-size: 14px; }
+.wb.cb .subj { font-size: 10px; font-weight: 700; opacity: .92; }
+
+.together { display: grid; gap: 10px; }
+.tcard {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.t-head { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.t-faces { display: inline-flex; }
+.t-faces .avatar { width: 28px; height: 28px; font-size: 13px; border: 2px solid #fff; }
+.t-faces .avatar + .avatar { margin-left: -8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { padding: 6px 10px; border-radius: 99px; background: var(--soft-light); color: var(--accent); font-size: 14px; font-weight: 700; }
+.chip small { font-weight: 600; color: var(--muted); }
+.t-none { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+/* ---------- Key ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 14px 2px 0; font-size: 14px; color: var(--legend-ink); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 18px; height: 14px; border-radius: 4px; }
+.legend .l-lesson { background: var(--lesson); }
+.legend .l-alt { background: var(--grad-alt); }
+.legend .l-alt2 { background: var(--grad-alt2); }
+.legend .l-free { background: var(--wfree); border: 1.5px dashed var(--free-border); }
+.legend .l-placement { background: repeating-linear-gradient(135deg, #fff 0 3px, var(--soft) 3px 6px); border: 1.5px solid var(--lesson); }
+
+/* ---------- Test mode (only shown when the link ends in ?test) ---------- */
+.test-box { margin-top: 24px; padding: 4px 14px; border: 1px dashed var(--border); border-radius: 16px; background: rgba(255, 255, 255, .78); }
+.test-box summary { display: flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; cursor: pointer; }
+.test-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 6px 0 14px; }
+.test-row label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+.test-row select, .test-row input { min-height: 44px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font: inherit; }
+.test-row button { min-height: 44px; padding: 0 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: #fff; font-weight: 700; }
+.test-row button.secondary { border: 2px solid var(--accent); background: #fff; color: var(--accent); }
+.test-msg { flex-basis: 100%; margin: 0; font-size: 13px; color: var(--lesson); }
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 520px;
+  margin: 24px auto 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Screen sizes and motion ---------- */
+@media (min-width: 700px) {
+  main { padding-top: 28px; }
+  .timeline { padding-right: 18px; }
+}
+@media (max-width: 390px) {
+  .block { padding: 6px 8px; }
+  .b-room { font-size: 18px; }
+  .b-time { font-size: 12px; }
+  .b-teacher { font-size: 12px; }
+  .week, .compare { gap: 3px; padding: 10px 6px; }
+  .wb { font-size: 10px; }
+  .wb.placement { font-size: 9px; }
+  .wb.cb.lesson strong { font-size: 13px; }
+  .wb.cb .subj { font-size: 9px; }
+  .chead { font-size: 13px; }
+  :root { --ctime: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="deco d1" aria-hidden="true"></span>
+  <span class="deco d2" aria-hidden="true"></span>
+  <span class="deco d3" aria-hidden="true"></span>
+  <div class="header-inner">
+    <p class="eyebrow" id="eyebrow">Spencer's college planner</p>
+    <h1 id="greeting">Hi Spencer</h1>
+    <p id="clock"></p>
+  </div>
+</header>
+
+<main>
+  <noscript>
+    <div class="crash">
+      <h2>JavaScript is off</h2>
+      <p>Turn on JavaScript in your browser settings to see the timetable.</p>
+    </div>
+  </noscript>
+
+  <!-- Shown only if the app breaks -->
+  <section id="crash" class="crash" role="alert" hidden>
+    <h2>Something went wrong</h2>
+    <p>The timetable couldn't load properly. Reloading usually fixes it.</p>
+    <button id="reloadBtn" type="button">Reload</button>
+    <small id="crashDetail"></small>
+  </section>
+
+  <div id="app">
+    <!-- Shown only if some timetable details are wrong -->
+    <div id="notice" class="notice" role="status" hidden></div>
+
+    <!-- What's happening right now -->
+    <section id="status" class="status" aria-live="polite"></section>
+
+    <!-- Day / Week / Friends switch -->
+    <div class="switch" role="group" aria-label="View">
+      <button id="btnDay" type="button" aria-pressed="true">Day</button>
+      <button id="btnWeek" type="button" aria-pressed="false">Week</button>
+      <button id="btnFriends" type="button" aria-pressed="false">Friends</button>
+    </div>
+
+    <!-- DAY VIEW -->
+    <section id="dayView">
+      <div class="tabs" id="tabs" role="group" aria-label="Choose a day"></div>
+      <p class="day-summary" id="daySummary"></p>
+      <div class="timeline" id="timeline">
+        <div class="hours" id="hours"></div>
+        <div class="blocks" id="blocks"></div>
+      </div>
+    </section>
+
+    <!-- WEEK VIEW -->
+    <section id="weekView" hidden>
+      <div class="week" id="week"></div>
+      <p class="week-note">Tap a day to see it in full.</p>
+      <div class="totals" id="totals"></div>
+    </section>
+
+    <!-- FRIENDS VIEW -->
+    <section id="friendsView" hidden>
+      <h2 class="section-title">Right now</h2>
+      <div class="friends-now" id="friendsNow"></div>
+
+      <h2 class="section-title" id="compareTitle">Side by side</h2>
+      <div class="tabs" id="ftabs" role="group" aria-label="Choose a day"></div>
+      <div class="compare" id="compare"></div>
+
+      <h2 class="section-title" id="togetherTitle">Free together</h2>
+      <div class="together" id="together"></div>
+    </section>
+
+    <!-- Key (filled in by the script) -->
+    <div class="legend" id="legend"></div>
+
+    <!-- TEST MODE: only appears when the link ends in ?test -->
+    <details class="test-box" id="testBox" hidden>
+      <summary>Test mode: try another day or time</summary>
+      <div class="test-row">
+        <label>Day
+          <select id="tDay">
+            <option value="0">Monday</option>
+            <option value="1">Tuesday</option>
+            <option value="2" selected>Wednesday</option>
+            <option value="3">Thursday</option>
+            <option value="4">Friday</option>
+            <option value="5">Saturday</option>
+            <option value="6">Sunday</option>
+          </select>
+        </label>
+        <label>Time
+          <input type="time" id="tTime" value="11:30">
+        </label>
+        <button id="tApply" type="button">Use this time</button>
+        <button id="tReset" type="button" class="secondary">Real time</button>
+        <p class="test-msg" id="tMsg" role="status"></p>
+      </div>
+    </details>
+
+    <footer id="course"></footer>
+  </div>
+</main>
+
+<script>
+"use strict";
+
+/* =========================================================
+   WHOSE APP THIS IS
+   Set by data-me on the <html> tag at the very top ("holly", "mia", "nicole" or "spencer").
+   ========================================================= */
+const ME_ID = (document.documentElement.dataset.me || "").toLowerCase();
+
+/* =========================================================
+   TIMETABLES: the SAME list goes in all three apps.
+   If someone's timetable changes, change it here AND in the other two apps.
+   day:  0 = Monday, 1 = Tuesday, 2 = Wednesday, 3 = Thursday, 4 = Friday
+   times: 24-hour, like "09:00" or "13:30"
+   type: leave it out for a lesson, or use "placement"
+   subject: leave it out for the main subject, or name it (e.g. "English GCSE")
+   teacher: optional
+   ========================================================= */
+const PEOPLE = [
+  {
+    id: "holly",
+    name: "Holly",
+    course: "Beauty Therapy (General Route) VRQ Diploma, Level 2 (City & Guilds)",
+    dayStart: "09:00",
+    dayEnd: "16:00",
+    lessons: [
+      { day: 0, start: "10:00", end: "12:00", room: "E003", teacher: "Debbie Stone" },
+      { day: 1, start: "09:00", end: "10:00", room: "E002", teacher: "Debbie Stone" },
+      { day: 1, start: "11:00", end: "12:00", room: "E003", teacher: "Alexandra Barau" },
+      { day: 1, start: "13:00", end: "16:00", room: "E102", teacher: "Amanda Ashwin" },
+      { day: 2, start: "09:00", end: "12:00", room: "E100", teacher: "Julia Sanders" },
+      { day: 4, start: "13:00", end: "16:00", room: "E102", teacher: "Amanda Ashwin" },
+    ],
+  },
+  {
+    id: "mia",
+    name: "Mia",
+    course: "Education & Early Years T Level · Crewe Campus",
+    dayStart: "09:00",
+    dayEnd: "16:00",
+    lessons: [
+      { day: 0, type: "placement", start: "08:15", end: "15:45" },
+      { day: 1, type: "placement", start: "08:15", end: "15:45" },
+      { day: 2, start: "09:00", end: "11:00", room: "W122" },
+      { day: 2, start: "12:00", end: "13:00", room: "W122" },
+      { day: 2, start: "13:00", end: "15:00", room: "W122" },
+      { day: 3, start: "09:00", end: "12:00", room: "W122" },
+      { day: 3, start: "13:00", end: "16:00", room: "W122" },
+      { day: 4, start: "09:00", end: "12:00", room: "W122" },
+      { day: 4, start: "13:00", end: "16:00", room: "W118" },
+    ],
+  },
+  {
+    id: "nicole",
+    name: "Nicole",
+    course: "Early Years Practitioner Diploma, Level 2 (NCFE) · English GCSE (AQA)",
+    dayStart: "09:00",
+    dayEnd: "16:00",
+    mainSubject: "Early Years",
+    lessons: [
+      { day: 0, start: "10:00", end: "11:00", room: "W111", teacher: "Leena Karim" },
+      { day: 0, start: "13:00", end: "14:00", room: "W122", teacher: "Leena Karim" },
+      { day: 0, start: "15:00", end: "16:00", room: "W118", teacher: "Leena Karim" },
+      { day: 1, start: "10:00", end: "11:00", room: "W118", teacher: "Leena Karim" },
+      { day: 1, start: "11:00", end: "12:00", room: "W118", teacher: "Leena Karim" },
+      { day: 1, start: "13:00", end: "14:00", room: "W101", teacher: "Leena Karim", subject: "English GCSE" },
+      { day: 1, start: "14:00", end: "16:00", room: "W118", teacher: "Leena Karim" },
+      { day: 2, start: "09:00", end: "10:00", room: "W118", teacher: "Leena Karim" },
+      { day: 2, start: "12:00", end: "13:00", room: "W113", teacher: "Leena Karim", subject: "English GCSE" },
+      { day: 2, start: "13:00", end: "14:00", teacher: "Leena Karim", subject: "PDT" },   // room not known yet: add  room: "W..."
+      { day: 2, start: "14:00", end: "15:00", room: "W118", teacher: "Leena Karim" },
+      { day: 3, start: "09:00", end: "10:00", room: "W113", teacher: "Leena Karim", subject: "English GCSE" },
+      { day: 3, start: "11:00", end: "12:00", room: "W118", teacher: "Leena Karim" },
+      { day: 3, start: "12:00", end: "13:00", room: "W118", teacher: "Leena Karim" },
+      { day: 3, start: "14:00", end: "15:00", room: "W111", teacher: "Leena Karim" },
+    ],
+  },
+  {
+    id: "spencer",
+    name: "Spencer",
+    course: "T Level Digital Software Development, Year 1",
+    dayStart: "09:00",
+    dayEnd: "16:00",
+    mainSubject: "Software Dev",
+    lessons: [
+      { day: 0, start: "09:00", end: "11:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 0, start: "12:00", end: "14:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 0, start: "15:00", end: "16:00", room: "W211", teacher: "Sara John" },
+      { day: 1, type: "placement", start: "09:00", end: "13:00" },
+      { day: 1, type: "placement", start: "14:00", end: "16:00" },
+      { day: 2, start: "11:00", end: "12:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 2, start: "12:00", end: "13:00", teacher: "Price", subject: "Tutorial" },   // room not known yet: add  room: "W..."
+      { day: 2, start: "14:00", end: "16:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "09:00", end: "11:00", room: "W211", teacher: "Sara John" },
+      { day: 3, start: "11:00", end: "13:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "14:00", end: "15:00", room: "W206", teacher: "Simon Phillips" },
+      { day: 3, start: "15:00", end: "16:00", room: "W211", teacher: "Sara John" },
+      { day: 4, start: "09:00", end: "11:00", room: "W211", teacher: "Sara John" },
+      { day: 4, start: "12:00", end: "14:00", room: "W206", teacher: "Simon Phillips" },
+    ],
+  },
+];
+
+/* ========================= HELPERS ========================= */
+const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const DAY_SHORT = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+const $ = (id) => document.getElementById(id);
+
+const TIME_RE = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+const isTime = (t) => typeof t === "string" && TIME_RE.test(t.trim());
+const toMin  = (t) => { const [h, m] = t.trim().split(":").map(Number); return h * 60 + m; };
+const fmt    = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+
+/* Make text safe to put on the page */
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clean = (s) => (s === undefined || s === null) ? "" : String(s).trim();
+
+/* 90 -> "1 hr 30 min" */
+function dur(m) {
+  const h = Math.floor(m / 60), r = m % 60, parts = [];
+  if (h) parts.push(`${h} hr${h > 1 ? "s" : ""}`);
+  if (r) parts.push(`${r} min`);
+  return parts.join(" ") || "0 min";
+}
+/* 150 -> "2h 30m" (for the small day tabs) */
+function shortDur(m) {
+  const h = Math.floor(m / 60), r = m % 60;
+  return r ? `${h}h ${r}m` : `${h}h`;
+}
+const sum = (list) => list.reduce((t, x) => t + (x.e - x.s), 0);
+
+/* ========================= CHECK THE DATA ========================= */
+const problems = [];
+
+/* Checks one person's entries. Good ones are kept; broken ones are left out and listed. */
+function checkLessons(list, START, END, MAIN, say) {
+  if (!Array.isArray(list)) { say("the lesson list is missing or broken."); return []; }
+  const good = [];
+  list.forEach((l, i) => {
+    const n = `entry ${i + 1}`;
+    if (!l || typeof l !== "object") { say(`${n} is empty.`); return; }
+    if (!Number.isInteger(l.day) || l.day < 0 || l.day > 4) {
+      say(`${n}: day must be a number from 0 (Monday) to 4 (Friday).`); return;
+    }
+    const type = l.type === undefined ? "lesson" : clean(l.type).toLowerCase();
+    if (type !== "lesson" && type !== "placement") {
+      say(`${n} (${DAY_NAMES[l.day]}): type must be left out or be "placement".`); return;
+    }
+    const where = `${n} (${DAY_NAMES[l.day]})`;
+    if (!isTime(l.start) || !isTime(l.end)) { say(`${where}: times must look like 09:00.`); return; }
+    const s = toMin(l.start), e = toMin(l.end);
+    if (e <= s) { say(`${where}: ends before it starts.`); return; }
+    if (type === "lesson" && (s < START || e > END)) {
+      say(`${where}: ${fmt(s)} to ${fmt(e)} is outside the college day.`); return;
+    }
+    if (type === "placement") {
+      good.push({ type, day: l.day, s, e, name: esc(clean(l.name)) || "Placement" });
+    } else {
+      const subject = esc(clean(l.subject)) || MAIN;
+      good.push({ type, day: l.day, s, e, subject, alt: !!MAIN && subject !== MAIN,
+                  room: esc(clean(l.room)) || "TBC", teacher: esc(clean(l.teacher)) });
+    }
+  });
+
+  // Two things at the same time on the same day: keep the first, leave out the other
+  const keep = [];
+  for (let d = 0; d < 5; d++) {
+    const day = good.filter(l => l.day === d).sort((a, b) => a.s - b.s);
+    let lastEnd = -1;
+    for (const l of day) {
+      if (l.s < lastEnd) { say(`${DAY_NAMES[d]}: two entries overlap at ${fmt(l.s)}, so one has been left out.`); continue; }
+      keep.push(l);
+      lastEnd = l.e;
+    }
+  }
+  return keep;
+}
+
+/* Turns one person's raw details into everything the app needs */
+function prepPerson(raw, i) {
+  if (!raw || typeof raw !== "object") { problems.push(`Person ${i + 1} is empty.`); return null; }
+  const nameText = clean(raw.name) || `Person ${i + 1}`;
+  const say = (msg) => problems.push(`${nameText}: ${msg}`);
+  let start = isTime(raw.dayStart) ? toMin(raw.dayStart) : NaN;
+  let end   = isTime(raw.dayEnd)   ? toMin(raw.dayEnd)   : NaN;
+  if (!(end > start)) {
+    say("the college day start and end times are wrong, so 9:00 to 16:00 is being used.");
+    start = 9 * 60; end = 16 * 60;
+  }
+  const main = esc(clean(raw.mainSubject));
+  const data = checkLessons(raw.lessons, start, end, main, say);
+  const subjects = [...new Set(data.filter(x => x.type === "lesson").map(x => x.subject))].filter(Boolean)
+    .sort((a, b) => (a === main ? -1 : b === main ? 1 : 0));
+  // Main subject uses the main colour; the 1st other subject gets "alt", any after that get "alt2"
+  for (const x of data) {
+    if (x.type === "lesson") x.altCls = !x.alt ? "" : (subjects.indexOf(x.subject) >= 2 ? " alt alt2" : " alt");
+  }
+  const id = clean(raw.id).toLowerCase() || nameText.toLowerCase();
+  return {
+    id, nameText, name: esc(nameText), initial: esc(nameText.charAt(0).toUpperCase()),
+    course: clean(raw.course), start, end, main, data, subjects,
+    showSubjects: subjects.length > 1,
+    hasPlacement: data.some(x => x.type === "placement"),
+  };
+}
+
+const ALL = (Array.isArray(PEOPLE) ? PEOPLE : []).map(prepPerson).filter(Boolean);
+if (!Array.isArray(PEOPLE)) problems.push("The list of people is missing or broken.");
+let ME = ALL.find(p => p.id === ME_ID);
+if (!ME && ALL.length) {
+  problems.push(`This app is set up for "${ME_ID || "nobody"}", who isn't in the list, so ${ALL[0].nameText}'s timetable is showing.`);
+  ME = ALL[0];
+}
+const FRIENDS = ALL.filter(p => p !== ME);
+
+/* ========================= TIMETABLE MATHS ========================= */
+/* Everything on one day, sorted by start time */
+function eventsOn(P, day) {
+  return P.data.filter(x => x.day === day).sort((a, b) => a.s - b.s);
+}
+
+/* The part of the day they're expected to be somewhere:
+   college days run the college hours; placement-only days run the placement hours */
+function dayWindow(P, day) {
+  const ev = eventsOn(P, day);
+  if (!ev.length) return { s: P.start, e: P.end };
+  const college = ev.some(x => x.type === "lesson");
+  let s = college ? P.start : Infinity, e = college ? P.end : -Infinity;
+  for (const x of ev) { s = Math.min(s, x.s); e = Math.max(e, x.e); }
+  return { s, e };
+}
+/* The hours drawn on a timeline (whole hours around the day) */
+function dayRange(P, day) {
+  const w = dayWindow(P, day);
+  return { s: Math.floor(w.s / 60) * 60, e: Math.ceil(w.e / 60) * 60 };
+}
+function rangeOf(list) {
+  let s = Infinity, e = -Infinity;
+  for (const r of list) { s = Math.min(s, r.s); e = Math.max(e, r.e); }
+  return { s, e };
+}
+
+/* The day split into lesson, placement and free blocks */
+function buildDay(P, day) {
+  const w = dayWindow(P, day);
+  const out = [];
+  let t = w.s;
+  for (const x of eventsOn(P, day)) {
+    if (x.s > t) out.push({ type: "free", s: t, e: x.s });
+    out.push({ ...x });
+    t = Math.max(t, x.e);
+  }
+  if (t < w.e) out.push({ type: "free", s: t, e: w.e });
+  return out;
+}
+
+/* Next lesson or placement that hasn't started yet (looks ahead up to a week) */
+function findNext(P, day, mins) {
+  for (let k = 0; k <= 7; k++) {
+    const d = (day + k) % 7;
+    if (d > 4) continue;
+    for (const x of eventsOn(P, d)) {
+      if (k === 0 && x.s <= mins) continue;
+      return { l: x, d, k };
+    }
+  }
+  return null;
+}
+function whenText(n) {
+  if (n.k === 0) return `today at ${fmt(n.l.s)}`;
+  if (n.k === 1) return `tomorrow at ${fmt(n.l.s)}`;
+  if (n.k === 7) return `next ${DAY_NAMES[n.d]} at ${fmt(n.l.s)}`;
+  return `${DAY_NAMES[n.d]} at ${fmt(n.l.s)}`;
+}
+function nextText(P, n) {
+  if (!n) return "Nothing on the timetable.";
+  if (n.l.type === "placement") return `Next: <strong>${n.l.name.toLowerCase() === "placement" ? "placement" : n.l.name}</strong> ${whenText(n)}`;
+  const subj = P.showSubjects ? `${n.l.subject} ` : "";
+  return `Next lesson: ${subj}${whenText(n)} in <strong>${n.l.room}</strong>${n.l.teacher ? ` with ${n.l.teacher}` : ""}`;
+}
+/* "English GCSE · Steven Davies · 13:00 to 14:00" (subject only when they have more than one) */
+const lessonSub = (P, x) => [P.showSubjects ? x.subject : "", x.teacher, `${fmt(x.s)} to ${fmt(x.e)}`].filter(Boolean).join(" · ");
+
+/* ========================= STATE ========================= */
+const TEST_ALLOWED = /(^|[?&#])test\b/.test(location.search + location.hash);
+let view = "day";        // "day", "week" or "friends"
+let pickedDay = null;    // null = follow today
+let testTime = null;     // { day, mins } when test mode is on
+let lastKey = "";
+let lastDay = null;
+let rendered = false;
+
+function getNow() {
+  if (testTime) return { ...testTime, isTest: true };
+  const n = new Date();
+  return { day: (n.getDay() + 6) % 7, mins: n.getHours() * 60 + n.getMinutes(), date: n };
+}
+function shownDay(now) {
+  if (pickedDay !== null) return pickedDay;
+  return now.day <= 4 ? now.day : 0;   // weekend shows Monday
+}
+
+/* ========================= "RIGHT NOW" CARD ========================= */
+function statusInfo(P, now) {
+  const { day, mins } = now;
+  const next = findNext(P, day, mins);
+  const nextLine = nextText(P, next);
+
+  if (day > 4) {
+    return { cls: "off", label: "Weekend", main: "No college today", sub: "Enjoy your weekend!", next: nextLine };
+  }
+  const ev = eventsOn(P, day);
+  if (ev.length === 0) {
+    return { cls: "off", label: "Day off", main: "No lessons today", sub: `${DAY_NAMES[day]} is a free day.`, next: nextLine };
+  }
+  const placementDay = ev.every(x => x.type === "placement");
+  const w = dayWindow(P, day);
+
+  // Before the day starts
+  if (mins < w.s) {
+    const first = ev[0];
+    if (first.s - mins <= 15) {
+      return first.type === "placement"
+        ? { cls: "soon", label: `Placement in ${dur(first.s - mins)}`, main: "Time to head to placement",
+            sub: `${fmt(first.s)} to ${fmt(first.e)}`, left: `Starts at ${fmt(first.s)}` }
+        : { cls: "soon", label: `Lesson in ${dur(first.s - mins)}`, main: `Head to Room ${first.room}`,
+            sub: lessonSub(P, first), left: `Starts at ${fmt(first.s)}` };
+    }
+    if (placementDay) {
+      return { cls: "off", label: "Placement today", main: `Placement starts at ${fmt(first.s)}`,
+               sub: `${fmt(first.s)} to ${fmt(ev[ev.length - 1].e)}`, next: "" };
+    }
+    const lessons = ev.filter(x => x.type === "lesson");
+    return { cls: "off", label: "Before college", main: `College starts at ${fmt(w.s)}`,
+             sub: `${lessons.length} lesson${lessons.length > 1 ? "s" : ""} today (${dur(sum(lessons))})`, next: nextLine };
+  }
+
+  // After the day ends
+  if (mins >= w.e) {
+    return { cls: "off", label: placementDay ? "Placement finished" : "College finished",
+             main: "Done for today", sub: "Well done!", next: nextLine };
+  }
+
+  // During the day
+  const b = buildDay(P, day).find(x => mins >= x.s && mins < x.e);
+  if (!b) {   // should never happen, but don't break if it does
+    return { cls: "off", label: DAY_NAMES[day], main: "Check your timetable", sub: "", next: nextLine };
+  }
+  const left = b.e - mins;
+  const progress = (mins - b.s) / (b.e - b.s);
+
+  if (b.type === "placement") {
+    return { cls: "placement", label: "On placement", main: b.name === "Placement" ? "At placement" : b.name,
+             sub: `${fmt(b.s)} to ${fmt(b.e)}`, left: `${dur(left)} left`, progress, next: nextLine };
+  }
+  if (b.type === "lesson") {
+    return { cls: `lesson${b.altCls || ""}`, label: P.showSubjects ? `In ${b.subject} now` : "In lesson now", main: `Room ${b.room}`,
+             sub: lessonSub(P, b), left: `${dur(left)} left`, progress, next: nextLine };
+  }
+  const laterToday = next && next.k === 0;
+  if (laterToday && next.l.s - mins <= 15) {
+    const x = next.l;
+    return x.type === "placement"
+      ? { cls: "soon", label: `Placement in ${dur(x.s - mins)}`, main: "Time to head to placement",
+          sub: `${fmt(x.s)} to ${fmt(x.e)}`, progress, left: `Starts at ${fmt(x.s)}` }
+      : { cls: "soon", label: `Lesson in ${dur(x.s - mins)}`, main: `Head to Room ${x.room}`,
+          sub: lessonSub(P, x), progress, left: `Starts at ${fmt(x.s)}` };
+  }
+  if (laterToday) {
+    return { cls: "free", label: "Free now", main: `Free until ${fmt(b.e)}`, sub: `${dur(left)} free`,
+             progress, left: `${dur(left)} until your next ${next.l.type === "placement" ? "placement" : "lesson"}`, next: nextLine };
+  }
+  return { cls: "free", label: "Free now", main: "No more lessons today",
+           sub: `College day ends at ${fmt(w.e)}`, next: nextLine };
+}
+
+function renderStatus(now) {
+  const s = statusInfo(ME, now);
+  const pct = Math.min(100, Math.max(0, Math.round((s.progress || 0) * 100)));
+  const el = $("status");
+  el.className = `status ${s.cls}`;
+  el.innerHTML = `
+    <span class="sparkle" aria-hidden="true"></span>
+    <div class="s-label">${s.label}</div>
+    <div class="s-main">${s.main}</div>
+    ${s.sub ? `<div class="s-sub">${s.sub}</div>` : ""}
+    ${s.progress !== undefined ? `<div class="bar" aria-hidden="true"><span style="width:${pct}%"></span></div>` : ""}
+    ${s.left ? `<div class="s-left">${s.left}</div>` : ""}
+    ${s.next ? `<div class="s-next">${s.next}</div>` : ""}`;
+}
+
+/* ========================= DAY TABS ========================= */
+function renderTabs(el, now, mode) {
+  const d = shownDay(now);
+  el.innerHTML = DAY_SHORT.map((name, i) => {
+    const ev = eventsOn(ME, i);
+    const isToday = i === now.day;
+    const placementDay = ev.length && ev.every(x => x.type === "placement");
+    let small = "";
+    if (mode === "day") {
+      small = ev.length ? shortDur(sum(ev.filter(x => x.type === "lesson"))) : "Off";
+      if (placementDay) small = "Placement";
+    }
+    if (isToday) small = "Today";
+    return `<button type="button" data-day="${i}" class="${isToday ? "is-today" : ""}" aria-pressed="${i === d}"
+              aria-label="${DAY_NAMES[i]}${isToday ? ", today" : ""}${mode === "day" && placementDay ? ", placement" : ""}">${name}${small ? `<small class="${small.length > 6 ? "long" : ""}">${small}</small>` : ""}</button>`;
+  }).join("");
+}
+
+/* ========================= DAY VIEW ========================= */
+function renderDay(now) {
+  const d = shownDay(now);
+  const blocks = buildDay(ME, d);
+  const lessons = blocks.filter(b => b.type === "lesson");
+  const placements = blocks.filter(b => b.type === "placement");
+  const frees = blocks.filter(b => b.type === "free");
+  const isToday = d === now.day;
+  const title = `${DAY_NAMES[d]}${isToday ? " (today)" : ""}`;
+  const range = dayRange(ME, d);
+  const hoursShown = (range.e - range.s) / 60;
+  $("timeline").style.setProperty("--hours", hoursShown);
+
+  // Summary line under the tabs
+  const parts = [];
+  if (placements.length) parts.push(`Placement ${placements.map(p => `${fmt(p.s)} to ${fmt(p.e)}`).join(", ")} (${dur(sum(placements))})`);
+  if (lessons.length) parts.push(`${lessons.length} lesson${lessons.length > 1 ? "s" : ""}`, `${dur(sum(lessons))} in lessons`);
+  if (lessons.length && sum(frees)) parts.push(`${dur(sum(frees))} free`);
+  $("daySummary").innerHTML = `<strong>${title}</strong>${parts.length ? parts.join(" · ") : "Day off, no lessons"}`;
+
+  // Hour labels down the side
+  let hours = "";
+  for (let h = 0; h <= hoursShown; h++) {
+    hours += `<span style="top:calc(var(--hour) * ${h})">${fmt(range.s + h * 60)}</span>`;
+  }
+  const showNow = isToday && now.mins >= range.s && now.mins <= range.e;
+  if (showNow) {
+    hours += `<span class="now-time" style="top:calc(var(--hour) * ${(now.mins - range.s) / 60})">${fmt(now.mins)}</span>`;
+  }
+  $("hours").innerHTML = hours;
+
+  // Lesson, placement and free blocks
+  let html = blocks.map(b => {
+    const isNow = isToday && now.mins >= b.s && now.mins < b.e;
+    const pos = `top:calc(var(--hour) * ${(b.s - range.s) / 60} + 2px);height:calc(var(--hour) * ${(b.e - b.s) / 60} - 4px)`;
+    // Line across this box at the current time (inset lines it up with the time label; clamp keeps it inside the box)
+    const inset = b.type === "lesson" ? 3.5 : 5;
+    const across = isNow ? `<span class="now-across" style="top:clamp(0px, calc(var(--hour) * ${(now.mins - b.s) / 60} - ${inset}px), calc(100% - 3px))"></span>` : "";
+    const badge = across + (isNow ? `<span class="badge">NOW</span>` : "");
+    const cls = `block ${b.type}${b.altCls || ""}${isNow ? " now" : ""}`;
+    if (b.type === "lesson") {
+      const extra = ME.showSubjects ? b.subject : dur(b.e - b.s);
+      return `<div class="${cls}" style="${pos}">${badge}
+          <div class="b-time">${fmt(b.s)} to ${fmt(b.e)} · ${extra}</div>
+          <div class="b-room">Room ${b.room}</div>
+          ${b.teacher ? `<div class="b-teacher">${b.teacher}</div>` : ""}
+        </div>`;
+    }
+    if (b.type === "placement") {
+      return `<div class="${cls}" style="${pos}">${badge}
+          <div class="b-time">${fmt(b.s)} to ${fmt(b.e)} · ${dur(b.e - b.s)}</div>
+          <div class="b-room">${b.name}</div>
+        </div>`;
+    }
+    const label = eventsOn(ME, d).length ? "Free" : "Day off";
+    return `<div class="${cls}" style="${pos}">${badge}
+        <div class="b-free">${label}</div>
+        <div class="b-time">${fmt(b.s)} to ${fmt(b.e)} · ${dur(b.e - b.s)}</div>
+      </div>`;
+  }).join("");
+  if (showNow) {
+    html += `<div class="now-line" style="top:calc(var(--hour) * ${(now.mins - range.s) / 60} - 2px)"></div>`;
+  }
+  $("blocks").innerHTML = html;
+}
+
+/* ========================= SMALL BLOCKS (Week grid and Friends grid) ========================= */
+function smallBlocks(P, d, now, range, unit, compact) {
+  const isToday = d === now.day;
+  const dayOff = eventsOn(P, d).length === 0;
+  return buildDay(P, d).map(b => {
+    const isNow = isToday && now.mins >= b.s && now.mins < b.e;
+    const pos = `top:calc(var(${unit}) * ${(b.s - range.s) / 60} + 1px);height:calc(var(${unit}) * ${(b.e - b.s) / 60} - 2px)`;
+    const inset = b.type === "lesson" ? 2 : 3.5;
+    const across = isNow ? `<span class="now-across" style="top:clamp(0px, calc(var(${unit}) * ${(now.mins - b.s) / 60} - ${inset}px), calc(100% - 2px))"></span>` : "";
+    const cls = `wb ${b.type}${b.altCls || ""}${isNow ? " now" : ""}${compact ? " cb" : ""}`;
+    if (b.type === "lesson") {
+      const time = compact ? `${fmt(b.s)}–${fmt(b.e)}` : fmt(b.s);
+      const subj = compact && b.alt ? `<span class="t subj">${b.subject}</span>` : "";
+      return `<div class="${cls}" style="${pos}">${across}<strong class="t">${b.room}</strong><span class="t">${time}</span>${subj}</div>`;
+    }
+    if (b.type === "placement") return `<div class="${cls}" style="${pos}">${across}<span class="t">Placement</span><span class="t">${fmt(b.s)}${compact ? `–${fmt(b.e)}` : ""}</span></div>`;
+    return `<div class="${cls}" style="${pos}">${across}<span class="t">${dayOff ? "Day off" : "Free"}</span></div>`;
+  }).join("");
+}
+const daySpoken = (P, d) => eventsOn(P, d).map(x => x.type === "placement"
+  ? `placement ${fmt(x.s)} to ${fmt(x.e)}`
+  : `${P.showSubjects ? x.subject + " " : ""}${fmt(x.s)} to ${fmt(x.e)} in ${x.room}`).join(", ") || "day off";
+
+/* ========================= WEEK VIEW ========================= */
+function renderWeek(now) {
+  const range = rangeOf([0, 1, 2, 3, 4].map(d => dayRange(ME, d)));
+  const hoursShown = (range.e - range.s) / 60;
+  $("week").style.setProperty("--hours", hoursShown);
+
+  let times = "";
+  for (let h = 0; h <= hoursShown; h++) {
+    times += `<span style="top:calc(var(--whour) * ${h})">${fmt(range.s + h * 60)}</span>`;
+  }
+  let html = `<div class="wtimes" aria-hidden="true">${times}</div>`;
+  for (let d = 0; d < 5; d++) {
+    const isToday = d === now.day;
+    html += `<button type="button" class="wcol${isToday ? " is-today" : ""}" data-day="${d}" aria-label="${DAY_NAMES[d]}: ${daySpoken(ME, d)}">
+        <span class="whead">${DAY_SHORT[d]}</span>
+        <span class="wblocks">${smallBlocks(ME, d, now, range, "--whour", false)}</span>
+      </button>`;
+  }
+  $("week").innerHTML = html;
+
+  // Totals
+  const weekLesson = sum(ME.data.filter(x => x.type === "lesson"));
+  const weekPlacement = sum(ME.data.filter(x => x.type === "placement"));
+  let weekFree = 0;
+  for (let d = 0; d < 5; d++) weekFree += sum(buildDay(ME, d).filter(b => b.type === "free"));
+  const daysOff = [0, 1, 2, 3, 4].filter(d => eventsOn(ME, d).length === 0).map(d => DAY_SHORT[d]).join(", ") || "None";
+  $("totals").innerHTML = `
+    <div><strong>${dur(weekLesson)}</strong>in lessons</div>
+    <div><strong>${dur(weekFree)}</strong>free</div>
+    ${ME.hasPlacement
+      ? `<div><strong>${dur(weekPlacement)}</strong>placement</div>`
+      : `<div><strong>${daysOff}</strong>day off</div>`}`;
+}
+
+/* ========================= FRIENDS VIEW ========================= */
+/* One short line on where a friend is right now */
+function friendNow(P, now) {
+  const { day, mins } = now;
+  if (day > 4) return { label: "Weekend", line: "No college today" };
+  const ev = eventsOn(P, day);
+  if (!ev.length) return { label: "Day off", line: "No lessons today" };
+  const w = dayWindow(P, day);
+  const placementDay = ev.every(x => x.type === "placement");
+  if (mins < w.s) {
+    const first = ev[0];
+    return placementDay
+      ? { label: "Placement today", line: `Starts at ${fmt(first.s)}` }
+      : { label: "Not in yet", line: first.type === "lesson" ? `First lesson ${fmt(first.s)} in ${first.room}` : `Starts at ${fmt(first.s)}` };
+  }
+  if (mins >= w.e) return { label: "Finished", line: "Done for today" };
+  const b = buildDay(P, day).find(x => mins >= x.s && mins < x.e);
+  if (!b) return { label: DAY_NAMES[day], line: "" };
+  if (b.type === "placement") return { label: "On placement", line: `Until ${fmt(b.e)}`, busy: true };
+  if (b.type === "lesson") {
+    return { label: P.showSubjects ? `In ${b.subject}` : "In a lesson", line: `Room ${b.room} until ${fmt(b.e)}`, busy: true };
+  }
+  const next = ev.find(x => x.s >= b.e);
+  if (!next) return { label: "Free", line: "No more lessons today" };
+  return { label: "Free", line: `Until ${fmt(b.e)}, then ${next.type === "placement" ? "placement" : `Room ${next.room}`}` };
+}
+
+/* Free time at college on a day (none on a day off or a placement day) */
+function collegeFrees(P, d) {
+  const ev = eventsOn(P, d);
+  if (!ev.length) return { why: "off" };
+  if (ev.every(x => x.type === "placement")) return { why: "placement" };
+  return { list: buildDay(P, d).filter(b => b.type === "free").map(b => [b.s, b.e]) };
+}
+/* Where two lists of free times overlap (at least 15 minutes) */
+function overlap(a, b) {
+  const out = [];
+  for (const [s1, e1] of a) for (const [s2, e2] of b) {
+    const s = Math.max(s1, s2), e = Math.min(e1, e2);
+    if (e - s >= 15) out.push([s, e]);
+  }
+  return out.sort((x, y) => x[0] - y[0]);
+}
+function freeTogether(group, d) {
+  const away = [];
+  let list = null;
+  for (const P of group) {
+    const f = collegeFrees(P, d);
+    if (!f.list) { away.push({ P, why: f.why }); continue; }
+    list = list === null ? f.list : overlap(list, f.list);
+  }
+  return away.length ? { away } : { list: list || [] };
+}
+const whoName = (P) => P === ME ? "You" : P.name;
+const face = (P) => `<span class="avatar" data-theme="${esc(P.id)}" aria-hidden="true">${P.initial}</span>`;
+
+function renderFriends(now) {
+  const d = shownDay(now);
+  const isToday = d === now.day;
+
+  // Right now
+  $("friendsNow").innerHTML = FRIENDS.length ? FRIENDS.map(P => {
+    const f = friendNow(P, now);
+    return `<div class="fcard${f.busy ? " busy" : ""}" data-theme="${esc(P.id)}">
+        ${face(P)}
+        <div class="f-text">
+          <div><span class="f-name">${P.name}</span>${f.label ? `<span class="f-label">${f.label}</span>` : ""}</div>
+          ${f.line ? `<div class="f-line">${f.line}</div>` : ""}
+        </div>
+      </div>`;
+  }).join("") : `<p class="t-none">No friends added yet.</p>`;
+
+  // Side by side
+  const people = [ME, ...FRIENDS];
+  $("compareTitle").textContent = `${DAY_NAMES[d]}${isToday ? " (today)" : ""} side by side`;
+  const range = rangeOf(people.map(P => dayRange(P, d)));
+  const hoursShown = (range.e - range.s) / 60;
+  const box = $("compare");
+  box.style.setProperty("--hours", hoursShown);
+  box.style.gridTemplateColumns = `var(--ctime) repeat(${people.length}, minmax(0, 1fr))`;
+  let times = "";
+  for (let h = 0; h <= hoursShown; h++) {
+    times += `<span style="top:calc(var(--chour) * ${h})">${fmt(range.s + h * 60)}</span>`;
+  }
+  if (isToday && now.mins >= range.s && now.mins <= range.e) {
+    times += `<span class="now-time" style="top:calc(var(--chour) * ${(now.mins - range.s) / 60})">${fmt(now.mins)}</span>`;
+  }
+  box.innerHTML = `<div class="ctimes" aria-hidden="true">${times}</div>` + people.map(P => `
+    <div class="ccol" data-theme="${esc(P.id)}" role="group" aria-label="${whoName(P)}, ${DAY_NAMES[d]}: ${daySpoken(P, d)}">
+      <div class="chead">${whoName(P)}</div>
+      <div class="cblocks">${smallBlocks(P, d, now, range, "--chour", true)}</div>
+    </div>`).join("");
+
+  // Free together
+  $("togetherTitle").textContent = `Free together ${isToday ? "today" : `on ${DAY_NAMES[d]}`}`;
+  const groups = [];
+  const allTitle = ["", "", "All three of you", "All four of you", "All five of you"][FRIENDS.length] || "Everyone";
+  if (FRIENDS.length >= 2) groups.push({ title: allTitle, people });
+  for (const F of FRIENDS) groups.push({ title: `You & ${F.name}`, people: [ME, F] });
+  $("together").innerHTML = groups.map(g => {
+    const r = freeTogether(g.people, d);
+    let body;
+    if (r.away) {
+      body = `<div class="t-none">${r.away.map(a => `${a.P === ME ? "You're" : `${a.P.name} is`} ${a.why === "off" ? "off" : "on placement"}`).join(", ")}</div>`;
+    } else if (!r.list.length) {
+      body = `<div class="t-none">No free time together</div>`;
+    } else {
+      body = `<div class="chips">${r.list.map(([s, e]) => `<span class="chip">${fmt(s)} to ${fmt(e)} <small>${dur(e - s)}</small></span>`).join("")}</div>`;
+    }
+    return `<div class="tcard"><div class="t-head"><span class="t-faces">${g.people.map(face).join("")}</span>${g.title}</div>${body}</div>`;
+  }).join("");
+}
+
+/* ========================= KEY ========================= */
+function renderLegend() {
+  const items = ME.showSubjects
+    ? ME.subjects.map((s, i) => `<span><i class="${s === ME.main ? "l-lesson" : i >= 2 ? "l-alt2" : "l-alt"}"></i> ${s}</span>`)
+    : [`<span><i class="l-lesson"></i> Lesson</span>`];
+  items.push(`<span><i class="l-free"></i> Free</span>`);
+  if (ME.hasPlacement) items.push(`<span><i class="l-placement"></i> Placement</span>`);
+  $("legend").innerHTML = items.join("");
+}
+
+/* ========================= HEADER ========================= */
+function renderHeader(now) {
+  const part = now.mins < 720 ? "Good morning" : now.mins < 1020 ? "Good afternoon" : "Good evening";
+  $("greeting").textContent = `${part}, ${ME.nameText}`;
+  const clock = $("clock");
+  if (now.isTest) {
+    clock.textContent = `Test mode: ${DAY_NAMES[now.day]} ${fmt(now.mins)}`;
+    clock.className = "test";
+    return;
+  }
+  let date;
+  try {
+    date = now.date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  } catch (e) {
+    date = DAY_NAMES[now.day];   // older phones without date formatting
+  }
+  clock.textContent = `${date} · ${fmt(now.mins)}`;
+  clock.className = "";
+}
+
+/* ========================= MESSAGES ========================= */
+function showProblems() {
+  if (!problems.length) return;
+  const box = $("notice");
+  box.innerHTML = `<strong>Some timetable details need fixing</strong>
+    <ul>${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+  box.hidden = false;
+  console.warn("Timetable problems:", problems);
+}
+
+function showCrash(err) {
+  console.error("Timetable crashed:", err);
+  const crash = $("crash"), app = $("app");
+  if (!crash || !app) return;
+  app.hidden = true;
+  crash.hidden = false;
+  $("crashDetail").textContent = err && err.message ? `Details: ${err.message}` : "";
+}
+
+/* ========================= RENDER EVERYTHING ========================= */
+function render(force) {
+  try {
+    if (!ME) throw new Error("No timetables found.");
+    const now = getNow();
+
+    // New day (e.g. app left open overnight): go back to showing today
+    if (lastDay !== null && now.day !== lastDay) pickedDay = null;
+    lastDay = now.day;
+
+    const key = `${now.day}-${now.mins}-${view}-${pickedDay}-${!!now.isTest}`;
+    if (!force && key === lastKey) return;   // only redraw when something changed
+    lastKey = key;
+
+    renderHeader(now);
+    renderStatus(now);
+    $("dayView").hidden = view !== "day";
+    $("weekView").hidden = view !== "week";
+    $("friendsView").hidden = view !== "friends";
+    $("legend").hidden = view === "friends";
+    $("btnDay").setAttribute("aria-pressed", view === "day");
+    $("btnWeek").setAttribute("aria-pressed", view === "week");
+    $("btnFriends").setAttribute("aria-pressed", view === "friends");
+    if (view === "day") { renderTabs($("tabs"), now, "day"); renderDay(now); }
+    else if (view === "week") renderWeek(now);
+    else { renderTabs($("ftabs"), now, "friends"); renderFriends(now); }
+
+    rendered = true;
+    if (!$("crash").hidden) { $("crash").hidden = true; $("app").hidden = false; }
+  } catch (err) {
+    showCrash(err);
+  }
+}
+
+/* ========================= BUTTONS ========================= */
+$("btnDay").addEventListener("click", () => { view = "day"; render(true); });
+$("btnWeek").addEventListener("click", () => { view = "week"; render(true); });
+$("btnFriends").addEventListener("click", () => { view = "friends"; render(true); });
+
+function pickDayFrom(e) {
+  const btn = e.target.closest("button[data-day]");
+  if (!btn) return false;
+  const d = Number(btn.dataset.day);
+  if (!(d >= 0 && d <= 4)) return false;
+  pickedDay = (d === getNow().day) ? null : d;   // tapping today goes back to "follow today"
+  return true;
+}
+$("tabs").addEventListener("click", e => { if (pickDayFrom(e)) render(true); });
+$("ftabs").addEventListener("click", e => { if (pickDayFrom(e)) render(true); });
+$("week").addEventListener("click", e => {
+  if (!pickDayFrom(e)) return;
+  view = "day";
+  render(true);
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+});
+
+$("reloadBtn").addEventListener("click", () => location.reload());
+
+/* Test mode: only when the link ends in ?test */
+if (TEST_ALLOWED) {
+  $("testBox").hidden = false;
+  $("tApply").addEventListener("click", () => {
+    const t = $("tTime").value;
+    const d = Number($("tDay").value);
+    if (!isTime(t)) { $("tMsg").textContent = "Pick a time first."; return; }
+    if (!(d >= 0 && d <= 6)) { $("tMsg").textContent = "Pick a day first."; return; }
+    $("tMsg").textContent = "";
+    testTime = { day: d, mins: toMin(t) };
+    pickedDay = null;
+    render(true);
+  });
+  $("tReset").addEventListener("click", () => {
+    testTime = null;
+    pickedDay = null;
+    $("tMsg").textContent = "";
+    render(true);
+  });
+}
+
+/* Errors anywhere else: log them, and only show the crash screen if nothing has loaded */
+window.addEventListener("error", e => { if (!rendered) showCrash(e.error || new Error(e.message)); else console.error(e.error || e.message); });
+window.addEventListener("unhandledrejection", e => console.error(e.reason));
+
+/* ========================= START ========================= */
+if (ME) {
+  $("eyebrow").textContent = `${ME.nameText}'s college planner`;
+  $("course").textContent = ME.course;
+  document.title = `${ME.nameText}'s Timetable`;
+  renderLegend();
+}
+showProblems();
+render(true);
+
+// Keep the time up to date (phones pause timers in the background, so also refresh when they come back)
+setInterval(() => { if (!testTime) render(); }, 15000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) render(true); });
+window.addEventListener("pageshow", () => render(true));
+window.addEventListener("focus", () => render(true));
+
+/* Offline support: lets the app open with no signal once it's been opened once */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(err => console.warn("Offline mode not available:", err));
+  });
+}
+</script>
+</body>
+</html>
